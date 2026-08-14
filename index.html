@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uma Odisseia Gastronômica | Delivery</title>
+
+  <!-- LOGO/ÍCONE NA ABA DO NAVEGADOR (FAVICON) -->
+  <link rel="icon" type="image/png" href="./img/logo.jpg" default-href="https://cdn-icons-png.flaticon.com/512/3081/3081559.png" onerror="this.href=this.getAttribute('default-href')">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CABEÇALHO COM LOGO E TEXTO -->
+  <header class="header">
+    <div class="logo-container">
+      <img src="./img/logo.jpg" alt="Logo" class="logo-img" onerror="this.onerror=null; this.src='https://via.placeholder.com/50?text=Logo'">
+      <div class="logo-text">Odisseia <span>Gastronômica</span></div>
+    </div>
+    <div class="cart-btn" onclick="toggleCart()">
+      🛒 Carrinho (<span id="cart-count">0</span>)
+    </div>
+  </header>
+
+  <!-- BANNER HERO -->
+  <section class="hero">
+    <h1>Embarque em uma jornada de sabores sem sair de casa! 🌸</h1>
+    <p>Os melhores pratos artesanais entregues com amor e rapidez.</p>
+  </section>
+
+  <!-- CARDÁPIO PRINCIPAL -->
+  <main class="container">
+    <h2>Nosso Cardápio</h2>
+    <div class="menu-grid" id="menu-grid">
+      <!-- Cards inseridos dinamicamente via JS -->
+    </div>
+  </main>
+
+  <!-- MODAL DE SELEÇÃO E ADICIONAIS -->
+  <div class="modal-overlay" id="option-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Personalizar Prato</h3>
+        <button onclick="closeModal()" class="close-btn">&times;</button>
+      </div>
+      <div id="modal-body">
+        <!-- Adicionais gerados via JS -->
+      </div>
+      <div class="modal-footer">
+        <div class="quantity-control">
+          <button onclick="changeModalQty(-1)">-</button>
+          <span id="modal-qty">1</span>
+          <button onclick="changeModalQty(1)">+</button>
+        </div>
+        <button class="add-btn" onclick="confirmAddToCart()">Adicionar ao Pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARRINHO LATERAL (DRAWER) -->
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>Seu Pedido</h3>
+      <button onclick="toggleCart()" class="close-btn">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p class="empty-msg">Seu carrinho está vazio.</p>
+    </div>
+    <div class="cart-footer">
+      <p>Total: <strong>R$ <span id="cart-total">0,00</span></strong></p>
+      <button class="checkout-btn" onclick="sendWhatsApp()">Finalizar via WhatsApp 🚀</button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
